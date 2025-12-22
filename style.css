@@ -45,3 +45,19 @@ h2:hover{
     font-weight: bolder;
     /* si usas transform, evita cambiar font-size aquí para no duplicar el efecto */
 }
+
+
+
+/* Estilos específicos para el botón heredado */
+.btnHerencia{
+    display: block;
+    margin: 20px auto;
+    cursor: pointer;
+    border-color: rgba(0,0,0,0.15);
+}
+
+.btnHerencia:hover{
+    border-color: rgba(255, 72, 0, 0.9) !important;
+    box-shadow: 0 0 18px rgba(255,72,0,0.45), 0 4px 10px rgba(0,0,0,0.12) !important;
+    color: rgba(255,72,0,0.9);
+}
