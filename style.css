@@ -1,0 +1,47 @@
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    text-align: center;
+    padding-top: 50px;
+}
+
+h1{
+    color: black;
+}
+
+.tituloPrincipal{
+   display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(8px, 2vw, 18px) clamp(12px, 4vw, 28px);
+    border: 2px solid rgba(0,0,0,0.15);
+    border-radius: 8px;
+    background: white;
+    transition: box-shadow 0.25s ease, border-color 0.25s ease;
+    max-width: 95vw;          /* evita que el borde sea más ancho que la pantalla */
+    box-sizing: border-box;
+    text-align: center;
+    white-space: normal;      /* permite que el texto haga wrap */
+    hyphens: auto;            /* permite guionado en navegadores compatibles */
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+.tituloPrincipal:hover{
+    border-color: rgba(4,224,33,0.9);
+    box-shadow: 0 0 18px rgba(4,224,33,0.45), 0 4px 10px rgba(0,0,0,0.12);
+}
+
+
+
+h2{
+    transition: transform 0.3s;
+    transform-origin: center;
+    display: inline-block; /* opcional pero evita saltos en algunos navegadores */
+}
+
+h2:hover{
+    transform: scale(1.25); /* aumenta 25% */
+    color: rgb(4, 224, 33);
+    font-weight: bolder;
+    /* si usas transform, evita cambiar font-size aquí para no duplicar el efecto */
+}
