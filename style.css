@@ -9,6 +9,47 @@ h1{
     color: black;
 }
 
+.BackgroundEffect{
+background-clip: text;
+-webkit-background-clip: text;
+}
+
+.BackgroundEffect:hover{
+background-image: url('assets/programador.jpg');
+    background-size: cover;
+    background-position: center;
+    background-clip: padding-box;
+    -webkit-background-clip: padding-box;
+    color: white;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    box-shadow: none !important;
+    border-color: rgba(125, 4, 224, 0.9);
+}
+
+
+.tituloPrincipal.BackgroundEffect{
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 60;
+
+    /* usar flex (bloque) para que sticky funcione y mantener centrado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    /* ocupar todo el ancho para que se fije correctamente */
+    width: calc(100%- 32px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    box-sizing: border-box;
+
+    /* conservar origen de fondo seguro */
+    background-origin: padding-box;
+    -webkit-background-clip: padding-box;
+}
+
 .tituloPrincipal{
    display: inline-flex;
     align-items: center;
@@ -27,8 +68,16 @@ h1{
     word-break: break-word;
 }
 .tituloPrincipal:hover{
-    border-color: rgba(4,224,33,0.9);
-    box-shadow: 0 0 18px rgba(4,224,33,0.45), 0 4px 10px rgba(0,0,0,0.12);
+    border-color: rgba(125, 4, 224, 0.9);
+    box-shadow: 0 0 18px rgba(4, 63, 224, 0.45), 0 4px 10px rgba(0,0,0,0.12);
+}
+
+
+.SubtituloPrincipal{
+   background: linear-gradient(90deg, rgba(187,4,224,1) 0%, rgba(4,63,224,1) 100%);
+    color: white; 
+    border-color: rgba(125, 4, 224, 0.9);
+    box-shadow: 0 0 18px rgba(4, 63, 224, 0.45), 0 4px 10px rgba(0,0,0,0.12);
 }
 
 
@@ -41,7 +90,7 @@ h2{
 
 h2:hover{
     transform: scale(1.25); /* aumenta 25% */
-    color: rgb(4, 224, 33);
+    color: rgb(187, 4, 224);
     font-weight: bolder;
     /* si usas transform, evita cambiar font-size aquí para no duplicar el efecto */
 }
@@ -60,4 +109,68 @@ h2:hover{
     border-color: rgba(255, 72, 0, 0.9) !important;
     box-shadow: 0 0 18px rgba(255,72,0,0.45), 0 4px 10px rgba(0,0,0,0.12) !important;
     color: rgba(255,72,0,0.9);
+}
+
+
+/* Grid 4x4 con comportamiento flexible usando flexbox */
+.gridWrapper{
+    margin: 32px auto;
+    padding: 0 16px;
+    max-width: 1200px;
+}
+.gridFlex{
+    display: flex;
+    flex-wrap: wrap;          /* permite reorganizar al hacer zoom / cambiar ancho */
+    gap: 16px;
+    justify-content: center;
+    align-items: stretch;
+}
+
+/* Cada caja: base para lograr 4 por fila; se adapta con zoom/resize */
+.rainbowBox{
+    flex: 1 1 calc(25% - 16px); /* 4 columnas, restando gap aproximado */
+    min-width: 160px;           /* evita que las cajas se vuelvan demasiado pequeñas */
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.95);
+    font-weight: 700;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    transition: filter 260ms ease, transform 160ms ease;
+    cursor: default;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    user-select: none;
+}
+
+/* Efecto hover: mostrar color inverso del background definido.
+   Se usa filter: invert(1) para invertir visualmente el fondo; mantenemos texto legible
+*/
+.rainbowBox:hover{
+    filter: invert(1) hue-rotate(0deg);
+}
+
+/* Gradientes arcoíris: 16 variantes con distintos tonos (de rojo a violeta) */
+.gridFlex .rainbowBox:nth-child(1){ background: linear-gradient(135deg, hsl(0 85% 50%), hsl(12 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(2){ background: linear-gradient(135deg, hsl(24 85% 50%), hsl(36 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(3){ background: linear-gradient(135deg, hsl(48 85% 50%), hsl(60 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(4){ background: linear-gradient(135deg, hsl(72 85% 50%), hsl(84 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(5){ background: linear-gradient(135deg, hsl(96 85% 45%), hsl(108 85% 45%)); }
+.gridFlex .rainbowBox:nth-child(6){ background: linear-gradient(135deg, hsl(120 85% 40%), hsl(132 85% 40%)); }
+.gridFlex .rainbowBox:nth-child(7){ background: linear-gradient(135deg, hsl(144 85% 45%), hsl(156 85% 45%)); }
+.gridFlex .rainbowBox:nth-child(8){ background: linear-gradient(135deg, hsl(168 85% 50%), hsl(180 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(9){ background: linear-gradient(135deg, hsl(192 85% 50%), hsl(204 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(10){ background: linear-gradient(135deg, hsl(216 85% 50%), hsl(228 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(11){ background: linear-gradient(135deg, hsl(240 85% 45%), hsl(252 85% 45%)); }
+.gridFlex .rainbowBox:nth-child(12){ background: linear-gradient(135deg, hsl(264 85% 50%), hsl(276 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(13){ background: linear-gradient(135deg, hsl(288 85% 50%), hsl(300 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(14){ background: linear-gradient(135deg, hsl(312 85% 50%), hsl(324 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(15){ background: linear-gradient(135deg, hsl(336 85% 50%), hsl(348 85% 50%)); }
+.gridFlex .rainbowBox:nth-child(16){ background: linear-gradient(135deg, hsl(360 85% 50%), hsl(12 85% 50%)); }
+
+/* Asegurar que las reglas globales de .tituloPrincipal no afecten negativamente a las cajas */
+.rainbowBox.tituloPrincipal{
+    /* si por error una caja hereda la clase, mantener diseño de caja */
+    display: flex;
 }
