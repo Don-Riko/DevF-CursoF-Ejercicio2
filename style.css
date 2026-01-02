@@ -39,8 +39,8 @@ background-image: url('assets/programador.jpg');
     justify-content: center;
 
     /* ocupar todo el ancho para que se fije correctamente */
-    width: calc(100%- 32px);
-    max-width: 1200px;
+    width: calc(100% - 32px);
+    max-width: 1200px; /* sincronizar con .gridWrapper */
     margin: 0 auto;
     padding: 0 16px;
     box-sizing: border-box;
@@ -55,7 +55,7 @@ background-image: url('assets/programador.jpg');
     align-items: center;
     justify-content: center;
     padding: clamp(8px, 2vw, 18px) clamp(12px, 4vw, 28px);
-    border: 2px solid rgba(0,0,0,0.15);
+    border: 1px solid rgba(226, 226, 226, 0.1);
     border-radius: 8px;
     background: white;
     transition: box-shadow 0.25s ease, border-color 0.25s ease;
@@ -124,6 +124,7 @@ h2:hover{
     gap: 16px;
     justify-content: center;
     align-items: stretch;
+    align-content: flex-start; /* control multilínea: alinear filas al inicio */
 }
 
 /* Cada caja: base para lograr 4 por fila; se adapta con zoom/resize */
@@ -138,7 +139,7 @@ h2:hover{
     font-weight: 700;
     font-size: 1.1rem;
     border-radius: 8px;
-    transition: filter 260ms ease, transform 160ms ease;
+    transition: filter 260ms ease, transform 160ms ease, flex-basis 320ms ease, height 320ms ease;
     cursor: default;
     box-shadow: 0 2px 6px rgba(0,0,0,0.08);
     user-select: none;
@@ -149,6 +150,14 @@ h2:hover{
 */
 .rainbowBox:hover{
     filter: invert(1) hue-rotate(0deg);
+}
+
+/* Estado expandido: ocupa 2 columnas x 2 filas (proporción 2x) */
+.rainbowBox.expanded{
+    flex: 0 0 calc(50% - 16px); /* ocupar dos columnas */
+    height: calc(280px + 16px); /* doble altura más gap */
+    z-index: 10;
+    transform: translateY(-6px);
 }
 
 /* Gradientes arcoíris: 16 variantes con distintos tonos (de rojo a violeta) */
